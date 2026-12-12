@@ -1,0 +1,220 @@
+
+{% extends "base.html" %}
+
+{% block title %}Budget Management | Smart Finance{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- PAGE HEADING -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <div>
+            <h2 class="fw-bold">Budget Management</h2>
+            <p class="text-muted">
+                Plan your monthly budget and control your spending.
+            </p>
+        </div>
+        <span class="badge bg-primary fs-6 p-2">Smart Finance</span>
+    </div>
+
+    <!-- BUDGET FORM -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Set Monthly Budget</h5>
+        </div>
+
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('budget') }}">
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Select Month</label>
+                        <input type="month"
+                               name="month"
+                               class="form-control"
+                               value="{{ selected_month|default('') }}"
+                               required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Expense Category</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Budget Limit (₹)</label>
+                        <input type="number"
+                               name="limit_amount"
+                               class="form-control"
+                               placeholder="Enter amount"
+                               min="0.01"
+                               step="0.01"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Budget
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BUDGET SUMMARY -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Budget</p>
+                    <h3 class="text-primary">
+                        ₹{{ "%.2f"|format(total_budget|default(0)|float) }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Amount Spent</p>
+                    <h3 class="text-danger">
+                        ₹{{ "%.2f"|format(total_spent|default(0)|float) }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Remaining Budget</p>
+                    <h3 class="text-success">
+                        ₹{{ "%.2f"|format(remaining_budget|default(0)|float) }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BUDGET DETAILS -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Monthly Budget Details</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Budget Limit</th>
+                            <th>Amount Spent</th>
+                            <th>Remaining</th>
+                            <th>Usage</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in budget_data|default([]) %}
+
+                        {% set percentage = item.percentage|default(0)|float %}
+                        {% set bar_width = [percentage, 100]|min %}
+
+                        <tr>
+                            <td><strong>{{ item.category|default('Other') }}</strong></td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.limit_amount|default(0)|float) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.spent|default(0)|float) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.remaining|default(0)|float) }}
+                            </td>
+
+                            <td style="min-width: 140px;">
+                                <div class="progress">
+                                    <div class="progress-bar
+                                        {% if percentage >= 100 %}
+                                            bg-danger
+                                        {% elif percentage >= 80 %}
+                                            bg-warning
+                                        {% else %}
+                                            bg-success
+                                        {% endif %}"
+                                        role="progressbar"
+                                        style="width: {{ bar_width }}%;">
+                                    </div>
+                                </div>
+
+                                <small>{{ "%.1f"|format(percentage) }}%</small>
+                            </td>
+
+                            <td>
+                                {% if percentage >= 100 %}
+                                    <span class="badge bg-danger">Exceeded</span>
+                                {% elif percentage >= 80 %}
+                                    <span class="badge bg-warning text-dark">Near Limit</span>
+                                {% else %}
+                                    <span class="badge bg-success">Within Budget</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No budget records found. Set your first budget above.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDGET TIPS -->
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="fw-bold text-primary">AI Budget Tips</h5>
+
+            <ul class="mb-0">
+                <li class="mb-2">Try to save at least 20% of your monthly income.</li>
+                <li class="mb-2">Monitor categories where spending is increasing.</li>
+                <li class="mb-2">Avoid unnecessary shopping and impulse purchases.</li>
+                <li>Record every transaction to improve your financial analysis.</li>
+            </ul>
+
+            <a href="{{ url_for('insights') }}"
+               class="btn btn-outline-primary mt-3">
+                View AI Insights
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

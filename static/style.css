@@ -1,0 +1,386 @@
+
+/* =========================================
+   AI SMART PERSONAL FINANCE SYSTEM
+   Main Stylesheet
+========================================= */
+
+
+/* 1. GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #263445;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+
+/* 2. NAVIGATION BAR */
+
+.navbar {
+    background: linear-gradient(135deg, #173b70, #2563a6) !important;
+    padding: 14px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.3px;
+}
+
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    margin-left: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #cce5ff !important;
+}
+
+
+/* 3. HEADINGS */
+
+h1, h2, h3, h4, h5, h6 {
+    color: #1e3553;
+    font-weight: 650;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+
+/* 4. CARDS */
+
+.card {
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(35, 60, 90, 0.10) !important;
+}
+
+.card-header {
+    font-weight: 600;
+    padding: 15px 20px;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+
+/* 5. BUTTONS */
+
+.btn {
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.btn-primary {
+    background-color: #2563a6;
+    border-color: #2563a6;
+}
+
+.btn-primary:hover {
+    background-color: #174578;
+    border-color: #174578;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: #15966b;
+    border-color: #15966b;
+}
+
+.btn-danger {
+    background-color: #dc4c4c;
+    border-color: #dc4c4c;
+}
+
+
+/* 6. FORM ELEMENTS */
+
+.form-control,
+.form-select {
+    min-height: 43px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    padding: 10px 13px;
+    background-color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #4389d1;
+    box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.12);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #34465c;
+    margin-bottom: 7px;
+}
+
+
+/* 7. TABLES */
+
+.table {
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #edf3fa;
+    color: #27466d;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: 2px solid #dce5ef;
+}
+
+.table tbody td {
+    padding: 13px;
+    border-color: #edf0f5;
+}
+
+.table tbody tr:hover {
+    background-color: #f7faff;
+}
+
+
+/* 8. DASHBOARD SUMMARY CARDS */
+
+.summary-card {
+    padding: 22px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+}
+
+.summary-card h6 {
+    color: #77869a;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.income-card {
+    border-left: 5px solid #16a36d;
+}
+
+.expense-card {
+    border-left: 5px solid #e05252;
+}
+
+.savings-card {
+    border-left: 5px solid #4389d1;
+}
+
+.budget-card {
+    border-left: 5px solid #e5a33a;
+}
+
+
+/* 9. PROGRESS BARS */
+
+.progress {
+    height: 11px;
+    background-color: #e9eef5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+
+/* 10. BADGES */
+
+.badge {
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-weight: 500;
+}
+
+
+/* 11. LOGIN AND REGISTER PAGES */
+
+.auth-container {
+    max-width: 450px;
+    margin: 45px auto;
+}
+
+.auth-card {
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    padding: 12px;
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+
+/* 12. AI INSIGHTS */
+
+.insight-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid #4389d1;
+    margin-bottom: 15px;
+}
+
+.insight-card h5 {
+    color: #2563a6;
+}
+
+.insight-text {
+    color: #5e6d7e;
+    font-size: 15px;
+}
+
+
+/* 13. ALERT MESSAGES */
+
+.alert {
+    border-radius: 9px;
+    border: none;
+    padding: 13px 17px;
+}
+
+
+/* 14. FOOTER */
+
+footer {
+    color: #77869a;
+    background-color: #ffffff;
+    border-top: 1px solid #e8edf3;
+    margin-top: 40px;
+}
+
+
+/* 15. LINKS */
+
+a {
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+
+/* 16. EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #8290a1;
+}
+
+
+/* 17. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .navbar-nav .nav-link {
+        margin-left: 0;
+        padding: 9px 0;
+    }
+
+    .card-body {
+        padding: 17px;
+    }
+
+    .summary-card h3 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn {
+        padding: 8px 13px;
+    }
+
+}
+
+
+/* 18. SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+
+    .summary-card h3 {
+        font-size: 21px;
+    }
+
+    .auth-title {
+        font-size: 23px;
+    }
+
+}
+
+
+/* 19. SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}

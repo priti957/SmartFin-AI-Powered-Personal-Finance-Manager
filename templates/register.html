@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Register | Smart Personal Finance
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm mt-5">
+
+                <div class="card-body p-4">
+
+                    <!-- Registration Heading -->
+
+                    <h2 class="text-center mb-2">
+                        Create Your Account
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Join Smart Finance and manage your money wisely.
+                    </p>
+
+
+                    <!-- Registration Form -->
+
+                    <form method="POST"
+                          action="{{ url_for('register') }}">
+
+                        <!-- Full Name -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="name"
+                                placeholder="Enter your full name"
+                                maxlength="100"
+                                required
+                                autocomplete="name">
+
+                        </div>
+
+
+                        <!-- Email Address -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="email"
+                                placeholder="Enter your email address"
+                                maxlength="150"
+                                required
+                                autocomplete="email">
+
+                        </div>
+
+
+                        <!-- Password -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                required
+                                autocomplete="new-password">
+
+                            <small class="text-muted">
+                                Password must contain at least 8 characters.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Confirm Password -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="confirm_password"
+                                placeholder="Re-enter your password"
+                                minlength="8"
+                                required
+                                autocomplete="new-password">
+
+                        </div>
+
+
+                        <!-- Terms and Conditions -->
+
+                        <div class="form-check mb-3">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="terms"
+                                name="terms"
+                                required>
+
+                            <label
+                                class="form-check-label"
+                                for="terms">
+
+                                I agree to the terms and conditions.
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- Register Button -->
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100">
+
+                            Create Account
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Login Link -->
+
+                    <p class="text-center mt-4 mb-0">
+
+                        Already have an account?
+
+                        <a href="{{ url_for('login') }}">
+                            Login here
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

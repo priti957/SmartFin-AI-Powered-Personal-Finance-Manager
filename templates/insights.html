@@ -1,0 +1,289 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+AI Insights | Smart Personal Finance
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- PAGE HEADING -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            AI Financial Insights
+        </h2>
+
+        <p class="text-muted">
+            Understand your spending patterns and make smarter financial decisions.
+        </p>
+
+    </div>
+
+
+    <!-- FORECAST SUMMARY -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Predicted Next Month Expenses
+                    </h6>
+
+                    <h2 class="text-primary fw-bold">
+                        ₹{{ "%.2f"|format(forecast|default(0)) }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Estimated using your transaction history.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Monthly Income
+                    </h6>
+
+                    <h2 class="text-success fw-bold">
+                        ₹{{ "%.2f"|format(monthly_income|default(0)) }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Total recorded income for the current month.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORECAST EXPLANATION -->
+
+    <div class="alert alert-info">
+
+        <strong>Prediction Method:</strong>
+
+        {{ forecast_message|default("Forecast information is not available.") }}
+
+    </div>
+
+
+    <!-- AI RECOMMENDATIONS -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                AI Budget Recommendations
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+            {% if recommendations %}
+
+                <ul class="list-group list-group-flush">
+
+                    {% for recommendation in recommendations %}
+
+                        <li class="list-group-item">
+
+                            <i class="text-primary">●</i>
+
+                            {{ recommendation }}
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    Add more transactions to receive personalized recommendations.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORY-WISE EXPENSE ANALYSIS -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+                Category-wise Expense Analysis
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+            {% if category_spend %}
+
+                {% set total = category_spend.values()|sum %}
+
+                {% for category, amount in category_spend.items() %}
+
+                    {% set percentage = (amount / total * 100) if total > 0 else 0 %}
+
+                    <div class="mb-3">
+
+                        <div class="d-flex justify-content-between mb-1">
+
+                            <strong>{{ category }}</strong>
+
+                            <span>
+                                ₹{{ "%.2f"|format(amount) }}
+                                ({{ "%.1f"|format(percentage) }}%)
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress" style="height: 12px;">
+
+                            <div
+                                class="progress-bar bg-primary"
+                                role="progressbar"
+                                style="width: {{ percentage }}%;">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="text-muted">
+                    No expense data available yet.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- FINANCIAL TIPS -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">
+                Smart Financial Tips
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="p-3 border rounded h-100">
+
+                        <h6 class="text-primary">
+                            Save Regularly
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            Try to save 20% of your monthly income.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="p-3 border rounded h-100">
+
+                        <h6 class="text-success">
+                            Track Expenses
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            Record daily transactions to understand your spending habits.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="p-3 border rounded h-100">
+
+                        <h6 class="text-warning">
+                            Avoid Overspending
+                        </h6>
+
+                        <p class="text-muted mb-0">
+                            Set category-wise limits and review them regularly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION BUTTON -->
+
+    <div class="text-center mb-4">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-outline-primary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

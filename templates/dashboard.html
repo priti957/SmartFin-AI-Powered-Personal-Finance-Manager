@@ -1,0 +1,365 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | Smart Personal Finance
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Dashboard Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+
+        <div>
+            <h2 class="fw-bold">Financial Dashboard</h2>
+            <p class="text-muted mb-0">
+                Welcome, {{ session.get('user_name', 'User') }}!
+                Here's your financial overview.
+            </p>
+        </div>
+
+        <a href="{{ url_for('transactions') }}"
+           class="btn btn-primary mt-2">
+            + Add Transaction
+        </a>
+
+    </div>
+
+
+    <!-- Financial Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <!-- Total Income -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Income</p>
+                    <h3 class="text-success fw-bold">
+                        ₹{{ "%.2f"|format(total_income|default(0)) }}
+                    </h3>
+                    <small class="text-muted">Recorded income</small>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Total Expenses -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Expenses</p>
+                    <h3 class="text-danger fw-bold">
+                        ₹{{ "%.2f"|format(total_expenses|default(0)) }}
+                    </h3>
+                    <small class="text-muted">Recorded expenses</small>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Savings -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Available Savings</p>
+                    <h3 class="text-primary fw-bold">
+                        ₹{{ "%.2f"|format(savings|default(0)) }}
+                    </h3>
+                    <small class="text-muted">Income minus expenses</small>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Transactions -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Transactions</p>
+                    <h3 class="fw-bold">
+                        {{ transaction_count|default(0) }}
+                    </h3>
+                    <small class="text-muted">Total recorded entries</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Chart Section -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">
+                        Income vs Expenses
+                    </h5>
+
+                    <canvas id="financeChart" height="120" data-income="{{total_income|default(0)|tojson}}" data-expenses="{{total_expenses|default(0)|tojson}}"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Savings Information -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">
+                        Savings Analysis
+                    </h5>
+
+                    <h2 class="text-primary fw-bold">
+                        {{ "%.1f"|format(savings_percentage|default(0)) }}%
+                    </h2>
+
+                    <p class="text-muted">
+                        Savings rate
+                    </p>
+
+                    <div class="progress mb-3" style="height: 12px;">
+
+                        <div class="progress-bar bg-success"
+                             role="progressbar"
+                             style="width:  [savings_percentage|default(0)|float, 100]|min "
+                             aria-valuenow="{{ savings_percentage|default(0) }}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                        </div>
+
+                    </div>
+
+                    <p class="small text-muted mb-0">
+                        Savings rate = (Income - Expenses) / Income × 100.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Transactions -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="fw-bold mb-0">
+                    Recent Transactions
+                </h5>
+
+                <a href="{{ url_for('transactions') }}"
+                   class="text-decoration-none">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for txn in recent_transactions|default([]) %}
+
+                        <tr>
+
+                            <td>{{ txn.txn_date }}</td>
+
+                            <td>
+                                {{ txn.description or 'No description' }}
+                            </td>
+
+                            <td>{{ txn.category }}</td>
+
+                            <td>
+                                {% if txn.txn_type == 'income' %}
+                                    <span class="badge bg-success">Income</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Expense</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end fw-bold
+                                {% if txn.txn_type == 'income' %}
+                                    text-success
+                                {% else %}
+                                    text-danger
+                                {% endif %}">
+
+                                {% if txn.txn_type == 'income' %}
+                                    +
+                                {% else %}
+                                    -
+                                {% endif %}
+
+                                ₹{{ "%.2f"|format(txn.amount) }}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5"
+                                class="text-center text-muted py-4">
+
+                                No transactions available.
+                                Start by adding your first transaction.
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI Insights Link -->
+    <div class="card border-0 shadow-sm mt-4">
+
+        <div class="card-body d-flex justify-content-between align-items-center flex-wrap">
+
+            <div>
+                <h5 class="fw-bold">
+                    AI-Powered Financial Insights
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Analyze your spending patterns and discover
+                    opportunities to save money.
+                </p>
+            </div>
+
+            <a href="{{ url_for('insights') }}"
+               class="btn btn-outline-primary mt-2">
+
+                View AI Insights
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const income = Number({{ total_income|default(0)|tojson }});
+    const expenses = Number({{ total_expenses|default(0)|tojson }});
+
+    const chartElement = document.getElementById("financeChart");
+
+    new Chart(chartElement, {
+
+        type: "bar",
+
+        data: {
+
+            labels: ["Income", "Expenses"],
+
+            datasets: [{
+
+                label: "Amount (₹)",
+
+                data: [income, expenses],
+
+                backgroundColor: [
+                    "#198754",
+                    "#dc3545"
+                ],
+
+                borderRadius: 8
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: true,
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return "₹" +
+                                context.parsed.y.toLocaleString("en-IN");
+                        }
+                    }
+                }
+
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}
