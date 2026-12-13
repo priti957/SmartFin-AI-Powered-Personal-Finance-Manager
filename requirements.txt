@@ -1,9 +1,6 @@
 
 Flask
 Werkzeug
-
-Flask
-Werkzeug
 numpy
 pandas
 scikit-learn
